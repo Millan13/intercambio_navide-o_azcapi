@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercambio Navideño</title>
+<meta name="theme-color" content="#6e1423">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* Corona navideña: rojo profundo, verde pino y dorado. */
+:root{
+  --pine:#6e1423; --pine-2:#2f5540; --cran:#b11e2f; --cran-2:#8f1626; --gold:#caa24a; --gold-2:#eccd86;
+  --red-2:#5c0d18; --snow:#fbf5ea; --ink:#2e2017; --line:#e7dcc8; --muted:#897a62;
+  --display:"Caprasimo","Georgia",serif; --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--body);color:var(--snow);background-color:var(--pine);
+  background-image:radial-gradient(120% 72% at 50% -8%,#8a1f2e 0,transparent 70%);
+  background-repeat:no-repeat;-webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ico{display:inline-grid;place-items:center}
+.ico svg{width:1em;height:1em;display:block}
+
+/* ---- Encabezado ---- */
+header.top{max-width:620px;margin:0 auto;padding:34px 20px 6px;text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1;margin:0 0 12px;text-wrap:balance;color:var(--snow)}
+header.top p.lead{margin:0 auto;max-width:28em;font-size:1rem;line-height:1.5;color:#f0dcc0;text-wrap:balance}
+.como{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0}
+.como li{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(202,162,74,.3);border-radius:99px;background:rgba(0,0,0,.16);text-align:left}
+.como .ico{font-size:17px;color:var(--gold);flex:none}
+.como b{font-size:.84rem;font-weight:800;color:var(--snow)}
+.como small{display:block;font-size:.72rem;color:#e3c79c;line-height:1.1}
+.progress{margin:20px auto 0;max-width:260px}
+.progress .bar{height:3px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .6s ease}
+.progress small{display:block;margin-top:9px;font-size:.8rem;letter-spacing:.03em;color:#e3c79c;font-variant-numeric:tabular-nums}
+.who{margin-top:14px;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(202,162,74,.4);background:transparent;color:#f0dcc0;font-weight:600;font-size:.82rem;cursor:pointer}
+.who:hover{border-color:var(--gold);color:#fff}
+
+/* ---- Corona ---- */
+.wreathwrap{max-width:560px;margin:10px auto 0;padding:0 16px 48px}
+.wreath{position:relative;width:min(92vw,470px);aspect-ratio:1;margin:0 auto}
+.corona-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45));pointer-events:none}
+.bow{position:absolute;left:50%;bottom:0;transform:translate(-50%,42%);width:clamp(60px,21vw,112px);height:auto;z-index:4;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+.bow .rib,.bow .tail{fill:var(--cran);stroke:var(--gold-2);stroke-width:1.3;stroke-linejoin:round}
+.bow .knot{fill:var(--gold);stroke:#7a4e13;stroke-width:1}
+.face{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:var(--snow);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.ballwrap{position:relative;display:flex}
+.ball{position:relative;width:clamp(54px,17vw,82px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#9a2435,var(--red-2) 72%);
+  border:2px solid var(--gold);box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 0 7px rgba(0,0,0,.4);
+  transition:transform .2s ease,border-color .2s ease}
+.ball::after{content:"";position:absolute;top:11%;left:15%;width:27%;height:16%;border-radius:50%;background:rgba(255,255,255,.5);transform:rotate(-22deg);filter:blur(.5px);z-index:3;pointer-events:none}
+.ball .cap{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:10px;height:7px;border-radius:2px 2px 1px 1px;background:linear-gradient(var(--gold-2),var(--gold));z-index:2}
+.ball .cap::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:7px;height:7px;border:1.6px solid var(--gold);border-radius:50%}
+.ball img{width:70%;height:70%;object-fit:cover;border-radius:16%;border:1.5px solid rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.45);display:block}
+.face:hover .ball,.face:focus-visible .ball{transform:scale(1.06);border-color:var(--gold-2)}
+.name{font-size:clamp(.58rem,2.2vw,.76rem);font-weight:800;line-height:1.05;text-shadow:0 1px 4px rgba(0,0,0,.65);max-width:clamp(56px,17vw,96px)}
+.badge{position:absolute;bottom:-2px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--cran);color:#fff;font-weight:800;font-size:.68rem;display:grid;place-items:center;border:2px solid var(--snow);font-variant-numeric:tabular-nums}
+.badge.listo{background:var(--gold);color:var(--pine);font-size:.6rem}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;text-align:center;line-height:1.05;pointer-events:none}
+.center .sprig{display:block;color:var(--gold);font-size:22px;margin-bottom:2px}
+.center .sprig svg{width:1em;height:1em}
+.center b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1rem,4.4vw,1.5rem);color:var(--gold-2)}
+.center .sub{display:block;margin-top:5px;font-size:clamp(.56rem,2.2vw,.72rem);letter-spacing:.16em;text-transform:uppercase;color:#e7cfa6}
+@media(prefers-reduced-motion:reduce){.ball,.progress .bar i{transition:none}}
+
+footer{max-width:620px;margin:0 auto;padding:4px 16px 40px;text-align:center;color:#86a496;font-size:.82rem}
+
+/* ---- Hoja de cada persona ---- */
+dialog{border:0;padding:0;background:var(--snow);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:94dvh;margin:auto 0 0;margin-inline:auto;border-radius:26px 26px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:up .28s ease}
+@media(min-width:760px){dialog{margin:auto;border-radius:26px;max-height:88dvh}}
+dialog::backdrop{background:rgba(5,22,16,.74);backdrop-filter:blur(3px)}
+@keyframes up{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.sheet-head{position:relative;display:flex;align-items:center;gap:16px;padding:20px 64px 18px 20px;background:var(--pine);color:var(--snow)}
+.sheet-head img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);padding:3px;flex:none}
+.sheet-head h2:focus{outline:none}
+.sheet-head h2{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.05;margin:0}
+.sheet-head p{margin:4px 0 0;color:#f0dcc0;font-size:.92rem}
+.close{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem;cursor:pointer}
+.close:hover{background:rgba(255,255,255,.22)}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 16px 0;background:var(--snow)}
+.mode{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.mode .ico{font-size:22px;color:var(--muted)}
+.mode b{font-size:.82rem;line-height:1.1}
+.mode small{font-size:.68rem;color:var(--muted);line-height:1.12}
+.mode[aria-selected="true"]{border-color:var(--cran)}
+.mode[aria-selected="true"] .ico,.mode[aria-selected="true"] b{color:var(--cran)}
+.mode .pick-dot{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--pine);display:none;place-items:center;font-size:.72rem;font-weight:800;border:2px solid var(--snow)}
+.mode.elegido .pick-dot{display:grid}
+.modebar{padding:12px 16px 0;background:var(--snow)}
+.modebar div{display:flex;align-items:flex-start;gap:8px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.86rem;line-height:1.35;color:var(--ink)}
+.modebar .ico{color:var(--gold);font-size:17px;flex:none;margin-top:1px}
+.modebar b{color:var(--pine)}
+.modebar .prompt{color:var(--ink)}
+.mode.locked{opacity:.4;filter:grayscale(.5)}
+.linkbtn{border:0;background:none;padding:0;margin-left:4px;color:var(--cran);font-weight:800;cursor:pointer;text-decoration:underline}
+.linkbtn.sure{color:var(--cran-2)}
+.opts{display:flex;flex-direction:column;gap:12px}
+.optcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);cursor:pointer}
+.optcard:hover{border-color:var(--cran);background:#fffdfa}
+.optico{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#faf4e8;color:var(--cran);font-size:22px}
+.opttxt{flex:1}
+.opttxt b{display:block;font-size:1.05rem;margin-bottom:2px}
+.opttxt small{color:var(--muted);line-height:1.35;display:block}
+.optgo{font-size:1.7rem;color:var(--muted);line-height:1}
+
+.panel{padding:18px 16px 28px;overflow:auto;flex:1}
+.panel[hidden]{display:none}
+.hint{margin:0 0 14px;color:var(--muted);line-height:1.45}
+.counter{font-weight:800;color:var(--pine)}
+.addrow{display:flex;gap:8px;margin-bottom:16px}
+.addrow input{flex:1 1 0;min-width:0;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;color:var(--ink)}
+.addrow input:focus{border-color:var(--cran);outline:none}
+.btn{min-height:50px;padding:0 20px;flex:none;border:0;border-radius:14px;background:var(--cran);color:#fff;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--cran-2)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;cursor:wait}
+
+/* Sorpréndeme */
+.sorp{text-align:center;padding:8px 4px 0}
+.sorp .big{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);font-size:34px}
+.sorp h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.sorp p{color:var(--muted);line-height:1.5;margin:0 auto 18px;max-width:30em}
+.sorp textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);resize:vertical}
+.sorp textarea:focus{border-color:var(--cran);outline:none}
+.sorp label{display:block;text-align:left;font-weight:700;font-size:.9rem;margin:0 0 6px}
+.saved{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 14px;border-radius:99px;background:#eaf5ee;color:#1f6b43;font-weight:800;font-size:.9rem}
+.notabox{margin:0 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fffdf8}
+.notabox label{display:block;font-weight:800;font-size:.9rem;margin:0 0 4px}
+.notabox .sub{display:block;color:var(--muted);font-size:.82rem;margin:0 0 8px}
+.notabox textarea{width:100%;min-height:68px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);resize:vertical}
+.notabox textarea:focus{border-color:var(--cran);outline:none}
+.notabox .acc{display:flex;align-items:center;gap:12px;margin-top:10px}
+.notabox .btn{min-height:44px}
+.notabox .ok{color:#1f6b43;font-weight:800;font-size:.85rem}
+
+/* Tarjetas de enlaces */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card a.link{display:flex;flex-direction:column;color:inherit;text-decoration:none;flex:1}
+.card a.link:hover h4{color:var(--cran)}
+.thumb{aspect-ratio:4/3;background:#f1ebe0;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumb .ph{font-family:var(--display);font-size:2rem;color:var(--pine);width:100%;height:100%;display:grid;place-items:center;background:#efe9dc}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.meta h4{margin:0;font-size:.96rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.site{font-size:.82rem;color:var(--muted);font-weight:600}
+.del{position:absolute;top:8px;right:8px;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.del.sure{background:var(--cran);color:#fff}
+.draft{border:2px dashed var(--gold);background:#fffaf0}
+.draft .meta input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:100%;background:#fff;color:var(--ink)}
+.draft .meta input:focus{border-color:var(--cran);outline:none}
+.draft .row{display:flex;gap:8px}
+.draft .row .btn{min-height:44px;padding:0 16px;flex:1}
+.note{font-size:.85rem;color:var(--cran-2);margin:0}
+.skeleton{background:linear-gradient(90deg,#efe8da 25%,#f8f3e9 50%,#efe8da 75%);background-size:200% 100%;animation:shine 1.2s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+/* Categorías */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 8px 10px 16px;border-radius:99px;font-weight:800;color:#fff}
+.chip:nth-child(3n+1){background:var(--cran)}.chip:nth-child(3n+2){background:var(--pine-2)}.chip:nth-child(3n){background:#b8842a}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-weight:800}
+.chip button.sure{background:#fff;color:var(--cran)}
+.sugg h5{margin:0 0 10px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sugg div{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{min-height:40px;padding:0 14px;border-radius:99px;border:2px dashed #cdbf9f;background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.sugg button:hover{border-style:solid;border-color:var(--cran);color:var(--cran)}
+.empty{padding:26px 18px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--muted);line-height:1.5;background:#fff}
+.empty b{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--ink);margin-bottom:4px}
+
+/* ¿Quién eres? */
+#quien{width:min(460px,100%)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-bottom:18px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;background:none;border:0;border-radius:14px;color:var(--ink);font-weight:800;font-size:.88rem;cursor:pointer}
+.pick img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);padding:2px;transition:border-color .2s}
+.pick:hover img,.pick:focus-visible img{border-color:var(--cran)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;max-width:min(92vw,440px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast[hidden]{display:none}
+.loading{text-align:center;padding:60px 16px;color:#e3c79c}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Intercambio navideño</h1>
+  <p class="lead">Navidad 2026. Toca tu esfera en la corona y elige cómo quieres que te regalen.</p>
+  <ul class="como">
+    <li><span class="ico" id="ic-s"></span><span><b>Sorpréndeme</b><small>Que elijan por ti con cariño</small></span></li>
+    <li><span class="ico" id="ic-e"></span><span><b>Tengo claro</b><small>Dejas 3 a 5 enlaces</small></span></li>
+    <li><span class="ico" id="ic-c"></span><span><b>Más o menos</b><small>Das ideas por categoría</small></span></li>
+  </ul>
+  <div class="progress" aria-live="polite">
+    <div class="bar"><i id="barfill"></i></div>
+    <small id="progtxt">Cargando…</small>
+  </div>
+  <button class="who" id="who" type="button" hidden></button>
+</header>
+
+<main class="wreathwrap">
+  <div class="wreath" id="wreath"><div class="loading">Armando la corona…</div></div>
+</main>
+<footer>Cualquiera puede abrir una esfera y dejar o quitar ideas.</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-name">
+  <div class="sheet-head">
+    <img id="sheet-photo" alt="">
+    <div><h2 id="sheet-name" tabindex="-1"></h2><p id="sheet-sub">Esto es lo que le gustaría</p></div>
+    <button class="close" id="close" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="modes" id="modes" role="tablist" aria-label="Cómo quiere que le regalen"></div>
+  <div class="modebar" id="modebar"></div>
+  <section class="panel" id="panel-elegir" role="tabpanel"></section>
+  <section class="panel" id="panel-sorpresa" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-enlaces" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-categorias" role="tabpanel" hidden></section>
+</dialog>
+
+<dialog id="quien" aria-labelledby="quien-t">
+  <div class="sheet-head"><div><h2 id="quien-t" tabindex="-1">¿Quién eres?</h2><p>Solo para saber quién entró. Puedes saltarlo.</p></div></div>
+  <div class="panel"><div class="picks" id="picks"></div><button class="btn ghost block" id="skip" type="button">Prefiero no decir</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Configuración (la llave anon es pública por diseño; RLS controla los permisos) ===== */
+const SB = "https://rmmcfmrbiswajpusrdno.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtbWNmbXJiaXN3YWpwdXNyZG5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3OTUyMTEsImV4cCI6MjExMDM3MTIxMX0.Gt5u3uokIWHfrreDK1sKHYOYMkIFhyEiJuqyEzeMkj0";
+const HDR = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+const SUGERENCIAS = ["Libro de cocina","Cargadores","Pijamas","Calcetines","Café o té","Perfume","Plantas","Juegos de mesa","Audífonos","Termo","Velas","Tenis","Libros","Maquillaje","Herramientas","Una playera"];
+const MODOS = {
+  sorpresa:   { label: "Sorpréndeme", desc: "Que elijan por ti",   full: "No pones nada en concreto: quien te regale elige algo pensando en ti. Puedes dejar una pista." },
+  enlaces:    { label: "Tengo claro", desc: "Pones 3 a 5 enlaces", full: "Dejas de 3 a 5 productos específicos con su enlace, para que elijan de ahí." },
+  categorias: { label: "Más o menos", desc: "Ideas por categoría", full: "Escribes tipos de regalo (libro, cargador…) y quien te regale elige uno." },
+};
+const ICONS = {
+  sorpresa:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.4L12 17l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 4v3M20.5 5.5h-3"/></svg>',
+  enlaces:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1 1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1-1"/></svg>',
+  categorias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V5a2 2 0 012-2h8z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+};
+
+/* ===== Utilidades ===== */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return el;
+}
+const ico = name => h("span", { class: "ico", html: ICONS[name] });
+const esHttp = u => /^https?:\/\//i.test(u || "");
+async function api(path, opts = {}) {
+  const r = await fetch(SB + "/rest/v1/" + path, { headers: { ...HDR, ...(opts.prefer ? { Prefer: opts.prefer } : {}) }, method: opts.method || "GET", body: opts.body });
+  if (!r.ok) throw new Error(await r.text());
+  return r.status === 204 ? null : r.json();
+}
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 4200); }
+function normalizarUrl(txt) {
+  let t = (txt || "").trim();
+  if (!t) return null;
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(t)) t = "https://" + t;
+  try { const u = new URL(t); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.toString() : null; } catch { return null; }
+}
+function tituloDesdeUrl(u) {
+  try {
+    const p = new URL(u).pathname.split("/").filter(Boolean).filter(s => !/^(dp|p|product|producto|item|gp|ip)$/i.test(s));
+    const s = decodeURIComponent(p.sort((a, b) => b.length - a.length)[0] || "").replace(/[-_+]+/g, " ").replace(/\.\w{2,5}$/, "").trim();
+    return s.length > 3 && !/^[A-Z0-9]{8,}$/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1, 120) : "";
+  } catch { return ""; }
+}
+
+/* ===== Estado ===== */
+let personas = [], regalos = [], actual = null, draft = null, modoActual = "sorpresa";
+let yo = null, hashPendiente = "";
+try { yo = localStorage.getItem("yo"); } catch {}
+const yoId = () => (yo && personas.some(p => p.id === yo) ? yo : null);
+const porPersona = id => regalos.filter(r => r.persona_id === id);
+const estaListo = p => p.modo != null || porPersona(p.id).length > 0;
+
+function registrar(evento, personaId, detalle) {
+  try {
+    fetch(SB + "/rest/v1/actividad_s", { method: "POST", headers: HDR, keepalive: true,
+      body: JSON.stringify({ evento, visitante_id: yoId(), persona_id: personaId || null, detalle: detalle || null, dispositivo: (navigator.userAgent || "").slice(0, 190) }) }).catch(() => {});
+  } catch {}
+}
+
+/* ===== Corona ===== */
+const BOW = '<svg class="bow" viewBox="0 0 120 84" aria-hidden="true"><path class="rib" d="M60 36 L18 12 Q6 26 16 48 Q42 46 60 36 Z"/><path class="rib" d="M60 36 L102 12 Q114 26 104 48 Q78 46 60 36 Z"/><path class="tail" d="M56 40 L42 82 L54 77 L61 46 Z"/><path class="tail" d="M64 40 L78 82 L66 77 L59 46 Z"/><circle class="knot" cx="60" cy="38" r="8"/></svg>';
+const SPRIG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.4L19.5 8l-4.3 3.4 1.5 5.6L12 13.8 7.3 17l1.5-5.6L4.5 8l5.7-.6z"/></svg>';
+function diasNavidad() {
+  const n = new Date(), hoy = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  let nav = new Date(n.getFullYear(), 11, 25);
+  if (hoy > nav) nav = new Date(n.getFullYear() + 1, 11, 25);
+  return Math.round((nav - hoy) / 86400000);
+}
+function pintarCentro(el) {
+  const d = diasNavidad();
+  el.replaceChildren(
+    h("span", { class: "sprig", html: SPRIG }),
+    h("b", {}, d === 0 ? "¡Hoy es" : `Faltan ${d}`),
+    h("b", {}, d === 0 ? "Navidad!" : `día${d === 1 ? "" : "s"}`),
+    d === 0 ? null : h("span", { class: "sub" }, "para Navidad"));
+}
+function coronaSVG() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("class", "corona-svg"); svg.setAttribute("aria-hidden", "true");
+  const rnd = (i) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const greens = ["#24402f", "#2f5540", "#386b4d", "#1e3626", "#43765a"];
+  const ln = (x1, y1, x2, y2, g) => { const e = document.createElementNS(NS, "line"); e.setAttribute("x1", x1.toFixed(2)); e.setAttribute("y1", y1.toFixed(2)); e.setAttribute("x2", x2.toFixed(2)); e.setAttribute("y2", y2.toFixed(2)); g.appendChild(e); };
+  const ring = document.createElementNS(NS, "circle");
+  ring.setAttribute("cx", "50"); ring.setAttribute("cy", "50"); ring.setAttribute("r", "37.5");
+  ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "rgba(42,74,55,.9)"); ring.setAttribute("stroke-width", "13"); svg.appendChild(ring);
+  const N = 56;
+  for (let i = 0; i < N; i++) {
+    const th = (i / N) * 2 * Math.PI;
+    const r = 37.5 + (rnd(i) - 0.5) * 5;
+    const cx = 50 + r * Math.cos(th), cy = 50 + r * Math.sin(th);
+    const deg = th * 180 / Math.PI + 90 + (rnd(i + 99) - 0.5) * 26;
+    const sc = 0.85 + rnd(i + 7) * 0.6;
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${deg.toFixed(1)}) scale(${sc.toFixed(2)})`);
+    g.setAttribute("stroke", greens[i % greens.length]); g.setAttribute("stroke-width", "0.7");
+    g.setAttribute("stroke-linecap", "round"); g.setAttribute("fill", "none");
+    ln(0, -9.5, 0, 9.5, g);
+    for (let y = -8.5; y <= 8.5; y += 1.7) {
+      const nl = 3.4 - Math.abs(y) * 0.11;
+      ln(0, y, -nl, y - nl * 0.85, g); ln(0, y, nl, y - nl * 0.85, g);
+    }
+    svg.appendChild(g);
+  }
+  for (let k = 0; k < 12; k++) {
+    const th = rnd(k + 200) * 2 * Math.PI, r = 37.5 + (rnd(k + 300) - 0.5) * 7;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", (50 + r * Math.cos(th)).toFixed(2)); c.setAttribute("cy", (50 + r * Math.sin(th)).toFixed(2));
+    c.setAttribute("r", (k % 3 === 0 ? 1.5 : 1.05).toFixed(2));
+    c.setAttribute("fill", k % 4 === 0 ? "#caa24a" : "#b11e2f");
+    c.setAttribute("stroke", "rgba(0,0,0,.25)"); c.setAttribute("stroke-width", "0.2");
+    svg.appendChild(c);
+  }
+  return svg;
+}
+function pintarCorona() {
+  const w = $("#wreath"); w.replaceChildren();
+  w.append(coronaSVG());
+  const centro = h("div", { class: "center" }); w.append(centro); pintarCentro(centro);
+  const n = personas.length, R = 38;
+  personas.forEach((p, i) => {
+    const a = (-90 + i * 360 / n) * Math.PI / 180;
+    w.append(esfera(p, 50 + R * Math.cos(a), 50 + R * Math.sin(a)));
+  });
+  w.insertAdjacentHTML("beforeend", BOW);
+  const listos = personas.filter(estaListo).length;
+  $("#barfill").style.width = personas.length ? (listos / personas.length * 100) + "%" : "0";
+  $("#progtxt").textContent = `${listos} de ${personas.length} ya eligieron`;
+}
+function esfera(p, cx, cy) {
+  const num = porPersona(p.id).length;
+  const badge = num > 0 ? h("span", { class: "badge" }, String(num)) : p.modo ? h("span", { class: "badge listo", title: "Ya eligió" }, "✓") : null;
+  const etq = num ? `, ${num} ideas` : p.modo ? `, eligió ${MODOS[p.modo].label}` : ", sin elegir todavía";
+  return h("button", { class: "face", type: "button", style: `left:${cx.toFixed(2)}%;top:${cy.toFixed(2)}%`, "aria-label": p.nombre + etq, onclick: () => abrir(p.slug) },
+    h("span", { class: "ballwrap" }, h("span", { class: "ball" }, h("span", { class: "cap", "aria-hidden": "true" }), h("img", { src: `fotos/${p.slug}.jpg`, alt: "", loading: "lazy", width: 480, height: 480 })), badge),
+    h("span", { class: "name" }, p.nombre));
+}
+
+/* ===== Hoja de persona ===== */
+const dlg = $("#sheet");
+function abrir(slug, desdeHash) {
+  const p = personas.find(x => x.slug === slug); if (!p) return;
+  actual = p; draft = null;
+  $("#sheet-name").textContent = p.nombre;
+  $("#sheet-photo").src = `fotos/${p.slug}.jpg`;
+  $("#sheet-sub").textContent = yoId() === p.id ? "Elige cómo quieres que te regalen" : "Así quiere que le regalen";
+  pintarTodo();
+  if (!dlg.open) dlg.showModal();
+  if (!desdeHash && location.hash !== "#" + slug) history.replaceState(null, "", "#" + slug);
+  registrar("abrio_lista", p.id);
+  refrescar();
+}
+function cerrar() { if (dlg.open) dlg.close(); }
+dlg.addEventListener("close", () => { actual = null; draft = null; if (location.hash) history.replaceState(null, "", location.pathname + location.search); pintarCorona(); });
+dlg.addEventListener("click", e => { if (e.target === dlg) cerrar(); });
+$("#close").addEventListener("click", cerrar);
+
+async function refrescar() {
+  try {
+    const [pp, rr] = await Promise.all([api("personas_s?select=*&order=orden.asc"), api("regalos_s?select=*&order=created_at.asc")]);
+    personas = pp; regalos = rr;
+    if (actual) { actual = personas.find(x => x.id === actual.id) || actual; pintarTodo(); }
+  } catch { /* se queda con lo que hay */ }
+}
+
+/* Selector de modo (bloqueante: primero eligen una de las 3) */
+function pintarTodo() { renderModos(); pintarModebar(); pintarElegir(); pintarSorpresa(); pintarEnlaces(); pintarCategorias(); aplicarVista(); }
+function renderModos() {
+  const cont = $("#modes"); cont.hidden = !actual.modo; cont.replaceChildren();
+  if (!actual.modo) return;
+  for (const k of ["sorpresa", "enlaces", "categorias"]) {
+    const sel = actual.modo === k;
+    cont.append(h("button", { class: "mode" + (sel ? " elegido" : " locked"), type: "button", role: "tab",
+      "aria-selected": String(sel), "aria-disabled": String(!sel),
+      title: sel ? "Tu elección" : "Para cambiar usa “Cambiar opción”", onclick: () => { if (sel) aplicarVista(); } },
+      h("span", { class: "pick-dot", title: "Tu elección" }, "✓"), ico(k),
+      h("b", {}, MODOS[k].label), h("small", {}, MODOS[k].desc)));
+  }
+}
+function aplicarVista() {
+  const k = actual.modo || "elegir";
+  for (const m of ["elegir", "sorpresa", "enlaces", "categorias"]) $("#panel-" + m).hidden = m !== k;
+}
+function pintarModebar() {
+  const bar = $("#modebar");
+  if (!actual.modo) {
+    bar.replaceChildren(h("div", { class: "prompt" }, ico("sorpresa"),
+      h("span", {}, "Elige cómo quieres que te regalen. Al elegir una, se fija tu opción.")));
+    return;
+  }
+  const pista = actual.modo === "sorpresa" && actual.pista ? ` Pista: “${actual.pista}”.` : "";
+  const cambiar = h("button", { class: "linkbtn", type: "button", onclick: e => pedirCambio(e.currentTarget) }, "Cambiar opción");
+  bar.replaceChildren(h("div", {}, ico(actual.modo),
+    h("span", {}, h("b", {}, actual.nombre + " eligió: " + MODOS[actual.modo].label + ". "), MODOS[actual.modo].full + pista, " ", cambiar)));
+}
+let cambiando = false;
+function pedirCambio(btn) {
+  if (!cambiando) { cambiando = true; btn.textContent = "¿Seguro? Toca para cambiar"; btn.classList.add("sure");
+    setTimeout(() => { if (btn.isConnected) { cambiando = false; btn.textContent = "Cambiar opción"; btn.classList.remove("sure"); } }, 3500); return; }
+  cambiando = false; cambiarOpcion();
+}
+async function cambiarOpcion() { await fijarModo(null, null); pintarTodo(); }
+function pintarElegir() {
+  const p = $("#panel-elegir"); p.replaceChildren();
+  p.append(h("p", { class: "hint", style: "text-align:center" }, "¿Cómo quieres que te regalen? Elige una opción para empezar."));
+  const lista = h("div", { class: "opts" });
+  for (const k of ["sorpresa", "enlaces", "categorias"])
+    lista.append(h("button", { class: "optcard", type: "button", onclick: () => elegirModo(k) },
+      h("span", { class: "optico" }, ico(k)),
+      h("span", { class: "opttxt" }, h("b", {}, MODOS[k].label), h("small", {}, MODOS[k].full)),
+      h("span", { class: "optgo", "aria-hidden": "true" }, "›")));
+  p.append(lista);
+}
+async function elegirModo(k) {
+  if (actual.modo) return;
+  await fijarModo(k, k === "sorpresa" ? (actual.pista || null) : null);
+  pintarTodo();
+  if (k === "sorpresa") queueMicrotask(() => $("#sorp-pista")?.focus());
+}
+
+/* Fijar el modo elegido (persona.modo) */
+async function fijarModo(modo, pista) {
+  try {
+    await api("rpc/set_modo_s", { method: "POST", body: JSON.stringify({ p_id: actual.id, p_modo: modo, p_pista: pista ?? null, p_visitante: yoId() }) });
+    actual.modo = modo; actual.pista = (pista ?? "").trim() || null;
+    renderModos(); pintarModebar();
+  } catch { toast("No se pudo guardar tu elección. Revisa tu conexión."); }
+}
+
+/* --- Sorpréndeme --- */
+function pintarSorpresa() {
+  const p = $("#panel-sorpresa"); p.replaceChildren();
+  const ta = h("textarea", { id: "sorp-pista", maxlength: "400", placeholder: "Ej. talla M, me encanta el café, nada de dulces…" }, actual.pista || "");
+  p.append(h("div", { class: "sorp" },
+    h("div", { class: "big", "aria-hidden": "true", html: ICONS.sorpresa }),
+    h("h3", {}, "¡Déjalo en sus manos!"),
+    h("p", {}, "Quien te regale elegirá algo pensando en ti. Si quieres, deja una pista para no fallar."),
+    h("span", { class: "saved" }, "✓ Es tu elección"),
+    h("label", { for: "sorp-pista" }, "Una pista (opcional)"), ta,
+    h("button", { class: "btn block", style: "margin-top:14px", type: "button", onclick: () => guardarSorpresa(ta.value) }, "Guardar la pista")));
+}
+async function guardarSorpresa(pista) {
+  await fijarModo("sorpresa", pista);
+  pintarSorpresa(); pintarModebar();
+  toast(actual.pista ? "Listo, guardamos tu pista." : "Listo, será sorpresa.");
+}
+
+/* --- Nota libre (compartida por enlaces y categorías) --- */
+function cajaNota() {
+  const ta = h("textarea", { id: "nota-txt", maxlength: "400", placeholder: "Ej. talla M, me gusta el azul, o algo parecido que también me encantaría…" }, actual.nota || "");
+  const acc = h("div", { class: "acc" }, h("button", { class: "btn", type: "button", onclick: () => guardarNota(ta.value) }, "Guardar nota"), actual.nota ? h("span", { class: "ok" }, "✓ Nota guardada") : null);
+  return h("div", { class: "notabox" },
+    h("label", { for: "nota-txt" }, "Nota para quien te regale"),
+    h("span", { class: "sub" }, "Opcional: tallas, colores, ideas o cualquier detalle."),
+    ta, acc);
+}
+async function guardarNota(v) {
+  try {
+    await api("rpc/set_nota_s", { method: "POST", body: JSON.stringify({ p_id: actual.id, p_nota: v ?? null, p_visitante: yoId() }) });
+    actual.nota = (v ?? "").trim() || null;
+    toast(actual.nota ? "Nota guardada." : "Nota borrada.");
+    pintarEnlaces(); pintarCategorias();
+  } catch { toast("No se pudo guardar la nota. Revisa tu conexión."); }
+}
+
+/* --- Enlaces --- */
+function tarjeta(r) {
+  const thumb = h("div", { class: "thumb" });
+  const inicial = (r.sitio || r.titulo || "?").trim().charAt(0).toUpperCase();
+  const ph = () => h("div", { class: "ph" }, inicial);
+  if (esHttp(r.imagen_url)) {
+    const img = h("img", { src: r.imagen_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+    img.addEventListener("error", () => thumb.replaceChildren(ph()));
+    thumb.append(img);
+  } else thumb.append(ph());
+  const del = h("button", { class: "del", type: "button", "aria-label": `Quitar ${r.titulo}`, onclick: e => confirmarBorrado(e.currentTarget, r.id, "✕") }, "✕");
+  const cuerpo = [thumb, h("div", { class: "meta" }, h("h4", {}, r.titulo), h("span", { class: "site" }, (r.sitio || "Ver producto") + " ↗"))];
+  return h("article", { class: "card" }, esHttp(r.url) ? h("a", { class: "link", href: r.url, target: "_blank", rel: "noopener noreferrer" }, cuerpo) : h("div", { class: "link" }, cuerpo), del);
+}
+function tarjetaBorrador() {
+  const d = draft;
+  if (d.estado === "cargando")
+    return h("article", { class: "card draft", "aria-busy": "true" }, h("div", { class: "thumb skeleton" }), h("div", { class: "meta" }, h("div", { class: "skeleton", style: "height:16px;border-radius:6px" }), h("div", { class: "skeleton", style: "height:16px;width:60%;border-radius:6px" }), h("span", { class: "site" }, "Buscando el producto…")));
+  const thumb = h("div", { class: "thumb" });
+  const ph = () => h("div", { class: "ph" }, (d.sitio || "?").charAt(0).toUpperCase());
+  if (esHttp(d.imagen)) { const img = h("img", { src: d.imagen, alt: "", referrerpolicy: "no-referrer" }); img.addEventListener("error", () => { d.imagen = ""; thumb.replaceChildren(ph()); }); thumb.append(img); } else thumb.append(ph());
+  const inp = h("input", { id: "draft-titulo", type: "text", maxlength: "160", value: d.titulo, "aria-label": "Nombre del producto", placeholder: "Nombre del producto" });
+  inp.addEventListener("input", () => (d.titulo = inp.value));
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") guardarBorrador(); });
+  return h("article", { class: "card draft" }, thumb, h("div", { class: "meta" },
+    d.estado === "error" ? h("p", { class: "note" }, "No pudimos leer la página. Escribe el nombre para guardarlo.") : null,
+    inp, h("span", { class: "site" }, d.sitio),
+    h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: guardarBorrador }, "Guardar"), h("button", { class: "btn ghost", type: "button", onclick: () => { draft = null; pintarEnlaces(); } }, "Cancelar"))));
+}
+function pintarEnlaces() {
+  const p = $("#panel-enlaces"); p.replaceChildren();
+  const enl = porPersona(actual.id).filter(r => r.tipo === "enlace");
+  const input = h("input", { id: "in-url", type: "url", inputmode: "url", autocomplete: "off", placeholder: "Pega el enlace aquí", "aria-label": "Enlace del producto" });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); agregarEnlace(input.value); } });
+  p.append(
+    h("p", { class: "hint" }, "Copia el enlace de un producto de cualquier tienda y pégalo. Aparece con su foto. ", h("span", { class: "counter" }, `Llevas ${enl.length} de 3 a 5.`)),
+    h("div", { class: "addrow" }, input, h("button", { class: "btn", type: "button", disabled: draft?.estado === "cargando", onclick: () => agregarEnlace(input.value) }, "Agregar")));
+  p.append(cajaNota());
+  const lista = [];
+  if (draft) lista.push(tarjetaBorrador());
+  for (const r of [...enl].reverse()) lista.push(tarjeta(r));
+  if (lista.length) p.append(h("div", { class: "cards" }, lista));
+  else p.append(h("div", { class: "empty" }, h("b", {}, "Aún no hay enlaces"), "Pega el enlace de un producto que te guste."));
+  if (draft?.estado === "listo" || draft?.estado === "error") queueMicrotask(() => $("#draft-titulo")?.focus());
+}
+async function agregarEnlace(texto) {
+  const url = normalizarUrl(texto);
+  if (!url) return toast("Ese enlace no se ve completo. Cópialo de nuevo desde la barra del navegador.");
+  if (porPersona(actual.id).some(r => r.url === url)) return toast("Ese producto ya está en la lista.");
+  draft = { url, titulo: "", imagen: "", sitio: new URL(url).hostname.replace(/^www\./, ""), estado: "cargando" };
+  const quien = actual.id;
+  pintarEnlaces();
+  try {
+    const r = await fetch(SB + "/functions/v1/link-preview", { method: "POST", headers: HDR, body: JSON.stringify({ url }), signal: AbortSignal.timeout(15000) });
+    const j = await r.json();
+    if (!actual || actual.id !== quien || !draft || draft.url !== url) return;
+    if (j.error) throw new Error(j.error);
+    Object.assign(draft, { titulo: j.titulo || tituloDesdeUrl(url), imagen: j.imagen || "", sitio: j.sitio || draft.sitio, url: normalizarUrl(j.url) || url });
+    draft.estado = j.titulo ? "listo" : "error";
+  } catch {
+    if (!draft || draft.url !== url) return;
+    draft.titulo = tituloDesdeUrl(url); draft.estado = "error";
+  }
+  pintarEnlaces();
+}
+async function guardarBorrador() {
+  const d = draft; if (!d) return;
+  const titulo = (d.titulo || "").trim();
+  if (!titulo) { toast("Escribe el nombre del producto para guardarlo."); $("#draft-titulo")?.focus(); return; }
+  try {
+    const [nuevo] = await api("regalos_s", { method: "POST", prefer: "return=representation", body: JSON.stringify({ persona_id: actual.id, tipo: "enlace", titulo, url: d.url, imagen_url: d.imagen || null, sitio: d.sitio || null, agregado_por: yoId() }) });
+    regalos.push(nuevo); draft = null;
+    pintarEnlaces();
+  } catch { toast("No se pudo guardar. Revisa tu conexión e inténtalo otra vez."); }
+}
+
+/* --- Categorías --- */
+function pintarCategorias() {
+  const p = $("#panel-categorias"); p.replaceChildren();
+  const cat = porPersona(actual.id).filter(r => r.tipo === "categoria");
+  const input = h("input", { id: "in-cat", type: "text", maxlength: "160", autocomplete: "off", placeholder: "Ej. libro de cocina", "aria-label": "Categoría de regalo" });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); agregarCategoria(input.value); } });
+  p.append(
+    h("p", { class: "hint" }, "Escribe tipos de regalo que te gustan y deja que quien te regale elija uno."),
+    h("div", { class: "addrow" }, input, h("button", { class: "btn", type: "button", onclick: () => agregarCategoria(input.value) }, "Agregar")));
+  p.append(cajaNota());
+  if (cat.length)
+    p.append(h("ul", { class: "chips" }, cat.map(r => h("li", { class: "chip" }, r.titulo, h("button", { type: "button", "aria-label": `Quitar ${r.titulo}`, onclick: e => confirmarBorrado(e.currentTarget, r.id, "✕") }, "✕")))));
+  else p.append(h("div", { class: "empty", style: "margin-bottom:20px" }, h("b", {}, "Aún no hay categorías"), "Toca una idea rápida o escribe la tuya."));
+  const tomadas = new Set(cat.map(r => r.titulo.toLowerCase()));
+  const libres = SUGERENCIAS.filter(s => !tomadas.has(s.toLowerCase()));
+  if (libres.length) p.append(h("div", { class: "sugg" }, h("h5", {}, "Ideas rápidas"), h("div", {}, libres.map(s => h("button", { type: "button", onclick: () => agregarCategoria(s) }, "+ " + s)))));
+}
+async function agregarCategoria(texto) {
+  const t = (texto || "").trim().replace(/\s+/g, " ");
+  if (!t) return toast("Escribe una categoría, por ejemplo: cargadores.");
+  if (porPersona(actual.id).some(r => r.tipo === "categoria" && r.titulo.toLowerCase() === t.toLowerCase())) return toast("Esa categoría ya está en la lista.");
+  try {
+    const [nuevo] = await api("regalos_s", { method: "POST", prefer: "return=representation", body: JSON.stringify({ persona_id: actual.id, tipo: "categoria", titulo: t.slice(0, 160), agregado_por: yoId() }) });
+    regalos.push(nuevo);
+    pintarCategorias(); $("#in-cat")?.focus();
+  } catch { toast("No se pudo guardar. Revisa tu conexión e inténtalo otra vez."); }
+}
+
+/* --- Borrar con registro --- */
+function confirmarBorrado(btn, idRegalo, etiqueta) {
+  if (btn.classList.contains("sure")) return borrar(idRegalo);
+  btn.classList.add("sure"); btn.textContent = "¿Quitar?";
+  setTimeout(() => { if (btn.isConnected) { btn.classList.remove("sure"); btn.textContent = etiqueta; } }, 3000);
+}
+async function borrar(id) {
+  try {
+    await api("rpc/quitar_regalo_s", { method: "POST", body: JSON.stringify({ p_id: id, p_visitante: yoId() }) });
+    regalos = regalos.filter(r => r.id !== id); pintarEnlaces(); pintarCategorias();
+  } catch { toast("No se pudo quitar. Revisa tu conexión e inténtalo otra vez."); }
+}
+
+/* ===== ¿Quién eres? ===== */
+const quienDlg = $("#quien");
+function pintarWho() {
+  const b = $("#who"); const p = personas.find(x => x.id === yoId());
+  b.hidden = false; b.textContent = p ? `Entraste como ${p.nombre}. Cambiar` : "¿Quién eres?";
+}
+function abrirQuien() {
+  const picks = $("#picks"); picks.replaceChildren();
+  personas.forEach(p => picks.append(h("button", { class: "pick", type: "button", onclick: () => elegirYo(p.id) }, h("img", { src: `fotos/${p.slug}.jpg`, alt: "", loading: "lazy", width: 62, height: 62 }), p.nombre)));
+  quienDlg.showModal();
+}
+function elegirYo(valor, guardar = true) {
+  yo = valor;
+  if (guardar) { try { localStorage.setItem("yo", valor); } catch {} }
+  if (quienDlg.open) quienDlg.close();
+  pintarWho(); registrar("visita");
+  if (hashPendiente) { const s = hashPendiente; hashPendiente = ""; abrir(s, true); }
+}
+$("#skip").addEventListener("click", () => elegirYo("anon"));
+quienDlg.addEventListener("cancel", e => { e.preventDefault(); elegirYo("anon", false); });
+quienDlg.addEventListener("click", e => { if (e.target === quienDlg) elegirYo("anon", false); });
+$("#who").addEventListener("click", abrirQuien);
+
+/* ===== Arranque ===== */
+$("#ic-s").innerHTML = ICONS.sorpresa; $("#ic-e").innerHTML = ICONS.enlaces; $("#ic-c").innerHTML = ICONS.categorias;
+async function iniciar() {
+  try {
+    [personas, regalos] = await Promise.all([api("personas_s?select=*&order=orden.asc"), api("regalos_s?select=*&order=created_at.asc")]);
+    pintarCorona();
+    const slug = location.hash.slice(1);
+    if (!yo) { hashPendiente = slug; pintarWho(); abrirQuien(); }
+    else { pintarWho(); registrar("visita"); if (slug) abrir(slug, true); }
+  } catch {
+    $("#wreath").replaceChildren(h("div", { class: "loading" }, "No se pudo cargar la lista. Recarga la página en unos segundos."));
+    $("#progtxt").textContent = "Sin conexión";
+  }
+}
+window.addEventListener("hashchange", () => { const s = location.hash.slice(1); if (s && personas.length) abrir(s, true); else if (!s) cerrar(); });
+iniciar();
+</script>
+</body>
+</html>
